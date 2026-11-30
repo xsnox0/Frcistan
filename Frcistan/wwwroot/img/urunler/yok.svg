@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f1f3f6"/>
+  <g fill="none" stroke="#b6bec9" stroke-width="8" stroke-linejoin="round">
+    <path d="M200 92 L262 124 L262 188 L200 220 L138 188 L138 124 Z"/>
+    <path d="M138 124 L200 156 L262 124 M200 156 L200 220"/>
+  </g>
+  <text x="200" y="256" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#8a94a3">Resim yok</text>
+</svg>

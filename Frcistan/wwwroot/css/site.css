@@ -1,0 +1,43 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* sayfanin arka plani acik gri, kartlar beyaz kalsin */
+body {
+  background-color: #f4f6f9;
+}
+
+/* sidebar: koyu renk, sabit genislik, ekran boyu kadar uzun */
+.sidebar {
+  width: 240px;
+  min-height: 100vh;
+  background-color: #1e2532;
+}
+
+/* menu linkleri gri, uzerine gelince beyaz */
+.sidebar .nav-link {
+  color: #b8c0cc;
+}
+
+.sidebar .nav-link:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* acik olan sayfanin linki mavi (Bootstrap'in "active" class'i) */
+.sidebar .nav-link.active {
+  color: white;
+}
+
+/* kartlardaki urun resimleri ayni boyda olsun, resim kesilmesin */
+.urun-resim {
+  height: 200px;
+  object-fit: contain;
+  padding: 10px;
+}
