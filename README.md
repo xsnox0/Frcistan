@@ -9,7 +9,7 @@ FRC robot parçaları için ASP.NET Core MVC (.NET 8) stok sitesi. Veritabanı: 
    - [XAMPP](https://www.apachefriends.org/) — MySQL'i başlat
 2. Repoyu indir:
    ```
-   git clone <repo-url>
+   git clone https://github.com/xsnox0/Frcistan.git
    cd Frcistan
    ```
 3. Veritabanı: phpMyAdmin > SQL sekmesine `veritabani.sql` içeriğini yapıştırıp çalıştır.
