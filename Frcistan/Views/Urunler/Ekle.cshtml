@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Ürün Ekle";
+}
+
+<h2>Ürün Ekle</h2>
+
+@* enctype="multipart/form-data": resim gonderebilmek icin sart *@
+<form asp-action="Ekle" method="post" enctype="multipart/form-data" style="max-width: 400px;">
+    <select name="KategoriId" class="form-select mb-2">
+        @foreach (Kategori k in ViewBag.Kategoriler)
+        {
+            <option value="@k.Id">@k.Ad</option>
+        }
+    </select>
+    <input name="Marka" class="form-control mb-2" placeholder="Marka" required />
+    <input name="UrunAdi" class="form-control mb-2" placeholder="Ürün Adı" required />
+    <input name="Adet" type="number" class="form-control mb-2" placeholder="Adet" required />
+    <input name="Fiyat" class="form-control mb-2" placeholder="Fiyat (örn. 42,50)" required />
+    <input name="resimDosyasi" type="file" class="form-control mb-2" />
+    <button class="btn btn-primary">Kaydet</button>
+</form>
