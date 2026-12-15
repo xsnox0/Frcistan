@@ -1,0 +1,25 @@
+@model Urun
+@{
+    ViewData["Title"] = "Ürün Güncelle";
+}
+
+<h2>Ürün Güncelle</h2>
+
+<form asp-action="Guncelle" method="post" enctype="multipart/form-data" style="max-width: 400px;">
+    @* Id ve eski resim gizli gider, yoksa hangi urun oldugu ve resmi kaybolur *@
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" name="Resim" value="@Model.Resim" />
+
+    <select name="KategoriId" class="form-select mb-2">
+        @foreach (Kategori k in ViewBag.Kategoriler)
+        {
+            <option value="@k.Id" selected="@(k.Id == Model.KategoriId)">@k.Ad</option>
+        }
+    </select>
+    <input name="Marka" value="@Model.Marka" class="form-control mb-2" placeholder="Marka" required />
+    <input name="UrunAdi" value="@Model.UrunAdi" class="form-control mb-2" placeholder="Ürün Adı" required />
+    <input name="Adet" value="@Model.Adet" type="number" class="form-control mb-2" placeholder="Adet" required />
+    <input name="Fiyat" value="@Model.Fiyat" class="form-control mb-2" placeholder="Fiyat (örn. 42,50)" required />
+    <input name="resimDosyasi" type="file" class="form-control mb-2" />
+    <button class="btn btn-primary">Kaydet</button>
+</form>

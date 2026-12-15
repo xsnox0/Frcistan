@@ -7,6 +7,11 @@
 
 <a asp-action="Ekle" class="btn btn-primary mb-3">Ürün Ekle</a>
 
+<form asp-action="Index" method="get" class="d-flex mb-3" style="max-width: 400px;">
+    <input name="ara" class="form-control me-2" placeholder="Ürün ara" />
+    <button class="btn btn-secondary">Ara</button>
+</form>
+
 <table class="table table-striped table-bordered bg-white">
     <thead class="table-dark">
         <tr>
@@ -30,6 +35,8 @@
                 <td>@urun.Adet</td>
                 <td>$@urun.Fiyat</td>
                 <td>
+                    <a asp-action="Guncelle" asp-route-id="@urun.Id" class="btn btn-sm btn-warning">Güncelle</a>
+
                     @* Sil butonu direkt silmez, o urunun onay penceresini (modal) acar *@
                     @* sil@(urun.Id): parantez sart, yoksa Razor bunu e-posta adresi sanar *@
                     <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#sil@(urun.Id)">Sil</button>

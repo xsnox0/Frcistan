@@ -7,12 +7,19 @@ namespace Frcistan.Controllers
     public class UrunlerController : Controller
     {
         // urunler sayfasi: tum urunleri tablo halinde gosterir
-        public IActionResult Index()
+        public IActionResult Index(string ara)
         {
             using (var db = new Context())
             {
-                List<Urun> urunler = db.Urunler.Include(u => u.Kategori).OrderBy(u => u.Id).ToList();
-                return View(urunler);
+                IQueryable<Urun> urunler = db.Urunler.Include(u => u.Kategori);
+
+                // arama kutusu doluysa sadece adinda o yazi gecen urunleri getir
+                if (ara != null)
+                {
+                    urunler = urunler.Where(u => u.UrunAdi.Contains(ara));
+                }
+
+                return View(urunler.ToList());
             }
         }
 
@@ -43,6 +50,39 @@ namespace Frcistan.Controllers
             using (var db = new Context())
             {
                 db.Urunler.Add(urun);
+                db.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
+
+        // guncelle formunu urunun eski bilgileriyle gosterir
+        public IActionResult Guncelle(int id)
+        {
+            using (var db = new Context())
+            {
+                ViewBag.Kategoriler = db.Kategoriler.ToList();
+                Urun urun = db.Urunler.Find(id);
+                return View(urun);
+            }
+        }
+
+        // formdan gelen yeni bilgileri kaydeder
+        [HttpPost]
+        public IActionResult Guncelle(Urun urun, IFormFile resimDosyasi)
+        {
+            // yeni resim secildiyse kaydet, secilmediyse eski resim kalir
+            if (resimDosyasi != null)
+            {
+                using (var dosya = new FileStream("wwwroot/img/urunler/" + resimDosyasi.FileName, FileMode.Create))
+                {
+                    resimDosyasi.CopyTo(dosya);
+                }
+                urun.Resim = "/img/urunler/" + resimDosyasi.FileName;
+            }
+
+            using (var db = new Context())
+            {
+                db.Urunler.Update(urun);
                 db.SaveChanges();
             }
             return RedirectToAction("Index");
