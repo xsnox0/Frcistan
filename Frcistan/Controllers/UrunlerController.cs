@@ -7,7 +7,8 @@ namespace Frcistan.Controllers
     public class UrunlerController : Controller
     {
         // urunler sayfasi: tum urunleri tablo halinde gosterir
-        public IActionResult Index(string ara)
+        // sayfa = 1: adreste ?sayfa= yoksa 1. sayfa acilir
+        public IActionResult Index(string ara, int sayfa = 1)
         {
             using (var db = new Context())
             {
@@ -19,7 +20,16 @@ namespace Frcistan.Controllers
                     urunler = urunler.Where(u => u.UrunAdi.Contains(ara));
                 }
 
-                return View(urunler.ToList());
+                // sayfalama: her sayfada 10 urun
+                ViewBag.SayfaSayisi = (int)Math.Ceiling(urunler.Count() / 10.0); // toplam sayfa: 39 urun / 10 = 3,9 -> yukari yuvarla = 4
+                ViewBag.Sayfa = sayfa; // su an acik olan sayfa, view'da o sayfanin dugmesi mavi olsun diye
+                ViewBag.Ara = ara;     // sayfa degisince arama kaybolmasin diye dugme linklerine eklenir
+
+                return View(urunler
+                    .OrderBy(u => u.Id)          // Id'ye gore sirala, her sayfada sira hep ayni olsun
+                    .Skip((sayfa - 1) * 10)      // onceki sayfalardaki urunleri atla (3. sayfada ilk 20 urun atlanir)
+                    .Take(10)                    // sadece 10 urun al
+                    .ToList());                  // sorguyu veritabaninda calistir
             }
         }
 

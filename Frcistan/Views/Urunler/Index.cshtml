@@ -59,3 +59,27 @@
         }
     </tbody>
 </table>
+
+@* sayfalama: « 1 2 3 4 » (Bootstrap'in hazir pagination class'lari) *@
+@* justify-content-center: dugmeleri ortaya koyar *@
+<ul class="pagination justify-content-center">
+    @* « onceki sayfa. 1. sayfadaysak disabled olur, tiklanamaz *@
+    <li class="page-item @(ViewBag.Sayfa == 1 ? "disabled" : "")">
+        @* asp-route-sayfa: linke ?sayfa=... ekler, asp-route-ara: arama varsa &ara=... ekler *@
+        <a class="page-link" asp-action="Index" asp-route-sayfa="@(ViewBag.Sayfa - 1)" asp-route-ara="@ViewBag.Ara">&laquo;</a>
+    </li>
+
+    @* 1'den toplam sayfa sayisina kadar her sayfa icin bir dugme yap *@
+    @for (int i = 1; i <= ViewBag.SayfaSayisi; i++)
+    {
+        @* acik olan sayfanin dugmesi active olur, mavi gozukur *@
+        <li class="page-item @(i == ViewBag.Sayfa ? "active" : "")">
+            <a class="page-link" asp-action="Index" asp-route-sayfa="@i" asp-route-ara="@ViewBag.Ara">@i</a>
+        </li>
+    }
+
+    @* » sonraki sayfa. son sayfadaysak disabled olur, tiklanamaz *@
+    <li class="page-item @(ViewBag.Sayfa >= ViewBag.SayfaSayisi ? "disabled" : "")">
+        <a class="page-link" asp-action="Index" asp-route-sayfa="@(ViewBag.Sayfa + 1)" asp-route-ara="@ViewBag.Ara">&raquo;</a>
+    </li>
+</ul>

@@ -18,6 +18,7 @@ body {
   width: 240px;
   min-height: 100vh;
   background-color: #1e2532;
+  flex-shrink: 0; /* sayfa icerigi genis olunca sidebar daralmasin, hep 240px kalsin */
 }
 
 /* menu linkleri gri, uzerine gelince beyaz */
